@@ -1,0 +1,91 @@
+#app {
+  display: grid;
+  grid-template-columns: 51.25% 48.75%;
+  height: 100vh;
+  overflow: hidden;
+
+  /* Max width behavior for large screens */
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+main {
+  overflow: auto;
+  padding: 4rem;
+
+  & .main-container {
+    max-width: 33rem;
+  }
+
+  & .back {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  & h1 {
+    font: 600 1.5rem/1.25 var(--font-family);
+    margin-bottom: 0.5rem;
+  }
+}
+
+aside {
+  background: var(--surface-secondary);
+  padding: 4rem;
+
+  & .aside-container {
+    max-width: 31rem;
+
+    & > img {
+      width: 100%;
+      padding-top: 2rem;
+    }
+  }
+
+  & h2 {
+    font: 600 2.5rem/1.25 var(--font-family);
+
+    & span {
+      color: var(--text-hightlight);
+    }
+  }
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 64rem) {
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: initial;
+  }
+
+  main {
+    padding: 2rem 1.5rem;
+    overflow: initial;
+
+    & .main-container {
+      max-width: 100%;
+    }
+  }
+
+  aside {
+    padding: 2rem 1.5rem;
+    order: -1;
+
+    & .aside-container > img {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  /* Mobile adjustments */
+  main h1 {
+    font-size: 1.25rem;
+  }
+
+  aside h2 {
+    font-size: 1.5rem;
+  }
+}
